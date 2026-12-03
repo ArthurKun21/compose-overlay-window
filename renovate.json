@@ -3,5 +3,16 @@
   "extends": [
     "config:recommended"
   ],
-  "semanticCommits": "disabled"
+  "semanticCommits": "disabled",
+  "packageRules": [
+    {
+      "description": "Kotlin version-catalog plugin ids share the kotlin version ref; same hold as the org.jetbrains.kotlin:* rule.",
+      "matchPackageNames": [
+        "org.jetbrains.kotlin:compose-compiler-gradle-plugin",
+        "org.jetbrains.kotlin.plugin.compose",
+        "org.jetbrains.kotlin.android",
+        "org.jetbrains.kotlin:kotlin-gradle-plugin"
+      ]
+    }
+  ]
 }
