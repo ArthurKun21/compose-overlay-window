@@ -38,4 +38,10 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
 
     implementation(libs.bundles.datastore)
+
+    constraints {
+        // Workaround for Hilt potentially lagging behind latest Kotlin:
+        // https://github.com/google/dagger/issues/5415
+        ksp(libs.kotlin.metadata.jvm)
+    }
 }
