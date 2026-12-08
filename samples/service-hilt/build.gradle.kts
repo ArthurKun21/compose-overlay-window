@@ -38,4 +38,8 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
 
     implementation(libs.bundles.datastore)
+
+    constraints {
+        ksp(libs.kotlin.metadata.jvm)
+    }
 }
