@@ -22,6 +22,12 @@ ENV ANDROID_SDK_ROOT=/usr/local/android-sdk
 ENV ANDROID_HOME=${ANDROID_SDK_ROOT}
 ENV PATH=${PATH}:${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin:${ANDROID_SDK_ROOT}/platform-tools
 
+# ---- Github Copilot ----
+RUN curl -fsSL https://gh.io/copilot-install | bash
+
+# ---- Android CLI ----
+RUN sudo curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install_root.sh | bash
+
 # ---- Android command line tools ----
 RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools \
     && curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-14742923_latest.zip -o /tmp/cmdline-tools.zip \
@@ -36,6 +42,9 @@ RUN yes | sdkmanager --licenses \
         "platform-tools" \
         "platforms;android-37.1" \
         "build-tools;37.0.0"
+
+# ---- Update Android command line tools using CLI ----
+RUN android sdk install cmdline-tools/latest
 
 # ---- Permissions (CRITICAL) ----
 RUN chown -R vscode:vscode ${ANDROID_SDK_ROOT}
