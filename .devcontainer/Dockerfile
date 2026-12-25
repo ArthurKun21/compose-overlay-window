@@ -31,11 +31,11 @@ RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools \
 
 # ---- SDK packages ----
 RUN yes | sdkmanager --licenses \
-    && sdkmanager --update \
-    && sdkmanager \
+    && sdkmanager --update --channel=0 \
+    && sdkmanager --install --channel=0 \
         "platform-tools" \
-        "platforms;android-36" \
-        "build-tools;36.0.0"
+        "platforms;android-37.1" \
+        "build-tools;37.0.0"
 
 # ---- Permissions (CRITICAL) ----
 RUN chown -R vscode:vscode ${ANDROID_SDK_ROOT}
