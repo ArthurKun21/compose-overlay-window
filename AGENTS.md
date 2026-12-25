@@ -4,9 +4,7 @@
 
 - Use JDK 17.
 - Compile the library with `./gradlew :library:compileDebugKotlin`.
-- **Fix all compilation warnings**, including pre-existing warnings. Check the build output and Gradle's
-  `build/reports/problems/problems-report.html` when available. Rerun the affected compilation tasks
-  with `--rerun-tasks` to verify the fixes.
+- **Fix all compilation warnings**, including pre-existing warnings. Check the build output and Gradle's `build/reports/problems/problems-report.html` when available. Rerun the affected compilation tasks with `--rerun-tasks` to verify the fixes.
 - All four samples share application ID `io.github.arthurkun.floating.window`; installing one replaces another.
 - Formatting: `./gradlew spotlessApply`.
 
